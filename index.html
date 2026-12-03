@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8e9">
+  <meta name="description" content="جشنواره یلدایی پرومو نیازروز؛ پرومو بگیر و بازدید هدیه دریافت کن.">
+  <title>جشنواره یلدایی پرومو | نیازروز</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #f5f8e9;
+      --paper: #fffaf1;
+      --paper-2: #fff4e8;
+      --red: #e8113d;
+      --red-dark: #a90d29;
+      --red-soft: #ff5264;
+      --gold: #f4b51b;
+      --gold-deep: #cc8500;
+      --green: #08784b;
+      --green-dark: #123d1f;
+      --ink: #351018;
+      --muted: #704b42;
+      --line: #ffd5ad;
+      --shadow: 0 5px 0 rgba(183, 91, 48, .13), 0 8px 18px rgba(100, 54, 29, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--cream);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      max-width: 585px;
+      min-height: 100vh;
+      margin: 0 auto;
+      overflow-x: hidden;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Tahoma, Arial, "Noto Naskh Arabic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .svg-library {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .brand-bar {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 4px 13px 4px 17px;
+      background: #f7faed;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #242323;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 36px;
+      flex: 0 0 auto;
+    }
+
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -.7px;
+    }
+
+    .brand-name small {
+      color: #ed173e;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .45px;
+      direction: ltr;
+    }
+
+    .hero {
+      min-height: 248px;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 82% 5%, rgba(255,255,255,.08), transparent 34%),
+        linear-gradient(115deg, #e90e3b 0%, #e9133e 52%, #d90d35 100%);
+      padding: 18px 22px 15px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 76px;
+      height: 66px;
+      background: #087c50;
+      z-index: 0;
+    }
+
+    .hero::before {
+      inset-inline-start: 0;
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+
+    .hero::after {
+      inset-inline-end: 0;
+      clip-path: polygon(100% 0, 100% 100%, 0 0);
+    }
+
+    .hero-lines {
+      position: absolute;
+      top: 0;
+      width: 58px;
+      height: 52px;
+      opacity: .8;
+      pointer-events: none;
+    }
+
+    .hero-lines.start { inset-inline-start: 2px; }
+    .hero-lines.end { inset-inline-end: 2px; transform: scaleX(-1); }
+
+    .hero-lines i {
+      position: absolute;
+      top: -8px;
+      width: 2px;
+      height: 48px;
+      border-radius: 2px;
+      background: #d3dd61;
+      transform: rotate(12deg);
+    }
+
+    .hero-lines i:nth-child(1) { inset-inline-start: 12px; }
+    .hero-lines i:nth-child(2) { inset-inline-start: 28px; height: 39px; }
+    .hero-lines i:nth-child(3) { inset-inline-start: 44px; height: 29px; }
+
+    .hero-inner {
+      min-height: 215px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      text-align: center;
+      padding: 2px 0 0;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-width: 188px;
+      padding: 5px 12px 6px;
+      border-radius: 30px;
+      background: #fff6dd;
+      color: #6a1915;
+      font-size: 15px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: inset 0 -2px 0 rgba(153, 77, 9, .09);
+    }
+
+    .date-pill::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      display: inline-block;
+      border-radius: 50%;
+      background: #ed1740;
+      order: -1;
+    }
+
+    .eyebrow {
+      margin: 12px 0 7px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff7e9;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(22px, 5vw, 27px);
+      line-height: 1.48;
+      font-weight: 900;
+      letter-spacing: -.65px;
+      color: #fff;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: #ffe66c;
+    }
+
+    .hero-description {
+      margin: 13px auto 0;
+      max-width: 270px;
+      font-size: 12px;
+      line-height: 1.8;
+      font-weight: 700;
+      color: #fff7ed;
+    }
+
+    .hero-note {
+      display: block;
+      margin-top: 3px;
+      font-size: 9px;
+      font-weight: 500;
+      color: #ffe8de;
+    }
+
+    .gift-scene {
+      position: relative;
+      min-width: 0;
+      height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding-top: 14px;
+    }
+
+    .gift-sun {
+      position: absolute;
+      width: 118px;
+      height: 44px;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 4px solid #ffd531;
+      border-bottom: 0;
+      border-radius: 78px 78px 0 0;
+      clip-path: inset(0 0 33% 0);
+      opacity: .95;
+    }
+
+    .gift-sun::before,
+    .gift-sun::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      width: 20px;
+      height: 20px;
+      border-top: 4px solid #ffd531;
+      border-left: 4px solid #ffd531;
+      transform: rotate(45deg);
+    }
+
+    .gift-sun::before { left: 21px; }
+    .gift-sun::after { right: 21px; }
+
+    .festival-ribbon {
+      position: relative;
+      z-index: 1;
+      width: 92%;
+      margin-bottom: -2px;
+      padding: 5px 8px 7px;
+      border: 2px solid #ffdc65;
+      border-radius: 28px;
+      color: #9c0d23;
+      background: linear-gradient(180deg, #fff4be, #ffd978);
+      text-align: center;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 900;
+      box-shadow: 0 3px 0 rgba(133, 34, 20, .2);
+      white-space: nowrap;
+    }
+
+    .festival-ribbon::before,
+    .festival-ribbon::after {
+      content: "✿";
+      color: #df1735;
+      font-size: 14px;
+      padding: 0 4px;
+    }
+
+    .gift-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      width: 100%;
+      min-height: 91px;
+      position: relative;
+      margin-top: 3px;
+      padding-inline: 5px;
+    }
+
+    .gift-card {
+      flex: 1 1 0;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px 6px;
+      border: 2px solid #ffcf75;
+      border-radius: 24px;
+      color: #153f20;
+      background: linear-gradient(145deg, #fff8df 0%, #f8ddb1 100%);
+      box-shadow: 0 3px 0 rgba(119, 41, 22, .18);
+    }
+
+    .gift-card + .gift-card { margin-inline-start: -4px; }
+
+    .gift-card strong {
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .gift-card em {
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 800;
+      color: #a90b27;
+    }
+
+    .gift-card b {
+      position: absolute;
+      bottom: 8px;
+      padding: 2px 10px 4px;
+      border: 2px solid #ffcc78;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(180deg, #ff8a28, #e94718);
+      font-size: 17px;
+      font-style: italic;
+      line-height: 1;
+      transform: rotate(-8deg);
+      box-shadow: 0 2px 0 rgba(117, 34, 13, .2);
+    }
+
+    .gift-card:nth-child(2) b { transform: rotate(7deg); }
+
+    .plus-bubble {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      transform: translateX(-50%);
+      border: 3px solid #e8a40b;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, #fff8b6, #ffce37 68%, #e99b00);
+      color: #e11832;
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 1px 0 #fff;
+      box-shadow: 0 2px 0 rgba(135, 47, 16, .2);
+    }
+
+    .gift-fruit {
+      position: absolute;
+      width: 47px;
+      height: 52px;
+      left: -5px;
+      bottom: 20px;
+      z-index: 3;
+      filter: drop-shadow(0 3px 2px rgba(100, 16, 20, .18));
+    }
+
+    .gift-caption {
+      width: 100%;
+      margin-top: 5px;
+      padding: 5px 7px 6px;
+      border: 2px solid #ffc95e;
+      border-radius: 22px;
+      color: #721a17;
+      background: linear-gradient(180deg, #fff0c5, #ffe2a1);
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 rgba(119, 41, 22, .18);
+    }
+
+    .intro {
+      min-height: 229px;
+      padding: 20px 25px 3px;
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .section-title {
+      margin: 0;
+      color: #a80d2b;
+      font-size: 22px;
+      line-height: 1.55;
+      font-weight: 900;
+      letter-spacing: -.5px;
+    }
+
+    .intro-lead {
+      margin: 23px auto 0;
+      color: #5b1613;
+      font-size: 16px;
+      line-height: 1.9;
+      font-weight: 900;
+    }
+
+    .intro-detail {
+      margin: 23px auto 0;
+      color: #8c2119;
+      font-size: 12px;
+      line-height: 1.7;
+      font-weight: 800;
+    }
+
+    .pomegranate-divider {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 25px auto 0;
+    }
+
+    .pomegranate-divider span {
+      width: 68px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b2c39a);
+    }
+
+    .pomegranate-divider span:last-child {
+      transform: scaleX(-1);
+    }
+
+    .pomegranate-divider svg {
+      width: 26px;
+      height: 23px;
+    }
+
+    .audience-section {
+      padding: 0 0 0;
+      background: var(--cream);
+    }
+
+    .audience-panel {
+      width: 82%;
+      min-height: 231px;
+      position: relative;
+      margin: 0 auto;
+      padding: 7px 10px 13px;
+      border: 1.5px solid #ffd0a5;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #fff9f0, #ffefdf);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .audience-panel::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 17px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .audience-title {
+      margin: 0 0 7px;
+      padding-inline: 14px;
+      color: #6c1820;
+      text-align: center;
+      font-size: 19px;
+      line-height: 1.5;
+      font-weight: 900;
+    }
+
+    .audience-title em {
+      color: #d18a00;
+      font-style: normal;
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .audience-card {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 7px;
+      border: 1px solid #fff;
+      border-radius: 17px;
+      background: rgba(255,255,255,.77);
+      box-shadow: 0 3px 6px rgba(138, 72, 39, .13);
+    }
+
+    .audience-card p {
+      flex: 1 1 auto;
+      margin: 0;
+      color: #411c19;
+      font-size: 11px;
+      line-height: 1.8;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .audience-card mark {
+      padding: 0 4px 1px;
+      border-radius: 9px;
+      color: inherit;
+      background: #ffe17c;
+      font-weight: 900;
+    }
+
+    .audience-icon {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      color: #e84624;
+      filter: drop-shadow(0 2px 1px rgba(126, 48, 20, .16));
+    }
+
+    .panel-ribbon {
+      position: absolute;
+      top: -7px;
+      inset-inline-end: -4px;
+      width: 46px;
+      height: 74px;
+      z-index: 0;
+      transform: rotate(-15deg);
+      pointer-events: none;
+    }
+
+    .panel-ribbon::before {
+      content: "";
+      position: absolute;
+      inset: 0 8px 0 8px;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(90deg, #a90e29, #ff5260 46%, #c20b2c);
+      clip-path: polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+      box-shadow: 2px 3px 4px rgba(90, 12, 19, .2);
+    }
+
+    .panel-ribbon::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline-start: 8px;
+      width: 30px;
+      height: 17px;
+      border-radius: 50%;
+      background: #ff6a70;
+    }
+
+    .panel-fruit {
+      position: absolute;
+      width: 86px;
+      height: 66px;
+      bottom: -19px;
+      inset-inline-start: -15px;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 2px rgba(88, 30, 18, .16));
+    }
+
+    .stats {
+      padding: 31px 20px 0;
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .stats-title {
+      margin: 0;
+      color: var(--green-dark);
+      font-size: 22px;
+      line-height: 1.55;
+      font-weight: 900;
+    }
+
+    .stats-title strong {
+      color: #c30d28;
+      font-size: 24px;
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      max-width: 100%;
+      margin-top: 4px;
+      padding: 3px 19px 5px;
+      border: 2px solid #ffd85d;
+      border-radius: 24px;
+      color: #fff;
+      background: linear-gradient(180deg, #0d8a50, #06643b);
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 0 2px 0 rgba(31, 83, 35, .18);
+    }
+
+    .stats-pill::before,
+    .stats-pill::after {
+      content: "‹‹";
+      position: absolute;
+      top: 50%;
+      color: #c8142e;
+      font-size: 24px;
+      line-height: 1;
+      transform: translateY(-50%);
+      font-weight: 900;
+    }
+
+    .stats-pill::before { inset-inline-start: -27px; }
+    .stats-pill::after { inset-inline-end: -27px; transform: translateY(-50%) scaleX(-1); }
+
+    .benefits {
+      padding: 22px 25px 0;
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .benefits-title {
+      margin: 0 0 10px;
+      color: #961022;
+      font-size: 18px;
+      line-height: 1.6;
+      font-weight: 900;
+    }
+
+    .benefits-title::before,
+    .benefits-title::after {
+      content: "‹";
+      display: inline-block;
+      margin: 0 5px;
+      color: #e51b3d;
+      font-size: 21px;
+      font-weight: 900;
+      transform: rotate(180deg);
+    }
+
+    .benefits-title::after {
+      transform: none;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 21px;
+      direction: rtl;
+    }
+
+    .benefit-card {
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 9px 7px 10px;
+      border: 1px solid #fff;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #fffaf3 0%, #fff1e2 100%);
+      box-shadow: var(--shadow);
+      color: #4a1519;
+    }
+
+    .benefit-icon {
+      width: 54px;
+      height: 50px;
+      margin-bottom: 2px;
+      color: #ef3927;
+      filter: drop-shadow(0 3px 2px rgba(132, 47, 24, .18));
+    }
+
+    .benefit-card h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 900;
+    }
+
+    .benefit-card p {
+      margin: 0;
+      font-size: 10px;
+      line-height: 1.75;
+      font-weight: 700;
+    }
+
+    .closing {
+      margin: 19px 5.3% 24px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      position: relative;
+      overflow: hidden;
+      padding: 8px 18px;
+      border-radius: 13px;
+      background: linear-gradient(105deg, #08784b, #006840);
+      color: #fff;
+    }
+
+    .closing::before,
+    .closing::after {
+      content: "‹‹‹";
+      position: absolute;
+      top: 50%;
+      color: rgba(143, 213, 127, .46);
+      font-size: 34px;
+      letter-spacing: -7px;
+      font-weight: 400;
+      transform: translateY(-50%);
+    }
+
+    .closing::before { inset-inline-end: 15px; }
+    .closing::after { inset-inline-start: 15px; }
+
+    .closing-fruit {
+      width: 73px;
+      height: 62px;
+      flex: 0 0 73px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .closing-greeting {
+      flex: 1 1 auto;
+      color: #ffe67e;
+      font-family: Georgia, Tahoma, serif;
+      font-size: 27px;
+      line-height: 1;
+      font-weight: 900;
+      text-align: center;
+      text-shadow: 0 2px 0 rgba(31, 58, 18, .6);
+      white-space: nowrap;
+    }
+
+    .cta-visual {
+      flex: 0 1 auto;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 16px 9px;
+      border: 2px solid #fff1d2;
+      border-radius: 28px;
+      color: #fff;
+      background: linear-gradient(180deg, #ff5260, #d4002c 80%);
+      box-shadow: inset 0 2px 1px rgba(255,255,255,.35), 0 2px 0 rgba(62, 31, 20, .22);
+      font-size: 17px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .cta-arrow {
+      width: 21px;
+      height: 21px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #ca102e;
+      background: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    @media (min-width: 586px) {
+      body { box-shadow: 0 0 30px rgba(30, 58, 27, .08); }
+    }
+
+    @media (max-width: 480px) {
+      .brand-bar { height: 50px; }
+      .hero { padding-inline: 13px; }
+      .hero-inner { gap: 4px; }
+      .date-pill { min-width: 0; font-size: 12px; padding-inline: 9px; }
+      .eyebrow { font-size: 14px; }
+      .hero h1 { font-size: clamp(19px, 5.3vw, 24px); }
+      .hero-description { font-size: 10px; }
+      .gift-scene { transform: scale(.94); transform-origin: center; }
+      .festival-ribbon { font-size: 16px; }
+      .gift-card strong { font-size: 12px; }
+      .gift-card em { font-size: 10px; }
+      .gift-card b { font-size: 14px; }
+      .gift-caption { font-size: 10px; }
+      .intro { padding-inline: 18px; }
+      .section-title { font-size: 19px; }
+      .intro-lead { font-size: 14px; }
+      .audience-panel { width: 88%; }
+      .audience-card { gap: 4px; padding-inline: 5px; }
+      .audience-card p { font-size: 10px; }
+      .audience-icon { width: 37px; height: 37px; flex-basis: 37px; }
+      .panel-fruit { width: 72px; }
+      .stats-title { font-size: 19px; }
+      .stats-title strong { font-size: 21px; }
+      .stats-pill { font-size: 12px; }
+      .benefits { padding-inline: 18px; }
+      .benefit-grid { gap: 9px; }
+      .benefit-card { min-height: 139px; padding-inline: 5px; border-radius: 18px; }
+      .benefit-card h3 { font-size: 12px; }
+      .benefit-card p { font-size: 9px; }
+      .benefit-icon { width: 46px; height: 44px; }
+      .closing { min-height: 72px; padding-inline: 11px; gap: 5px; }
+      .closing-fruit { width: 58px; height: 53px; flex-basis: 58px; }
+      .closing-greeting { font-size: 21px; }
+      .cta-visual { padding: 7px 10px; font-size: 14px; }
+    }
+
+    @media (max-width: 360px) {
+      .hero { padding-inline: 9px; }
+      .hero-inner { grid-template-columns: .95fr 1.05fr; }
+      .date-pill { font-size: 10px; }
+      .hero h1 { font-size: 18px; }
+      .gift-scene { transform: scale(.87); }
+      .audience-panel { width: 94%; }
+      .audience-title { font-size: 16px; }
+      .audience-card p { font-size: 9px; }
+      .audience-icon { width: 32px; height: 32px; flex-basis: 32px; }
+      .benefits { padding-inline: 12px; }
+      .benefit-grid { gap: 6px; }
+      .benefit-card h3 { font-size: 11px; }
+      .benefit-card p { font-size: 8px; }
+      .closing-greeting { font-size: 18px; }
+      .cta-visual { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="pome-red" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff7960"/>
+        <stop offset=".48" stop-color="#e41435"/>
+        <stop offset="1" stop-color="#980b29"/>
+      </linearGradient>
+      <linearGradient id="leaf-green" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#b0d35b"/>
+        <stop offset="1" stop-color="#176a35"/>
+      </linearGradient>
+      <symbol id="pomegranate" viewBox="0 0 100 100">
+        <path d="M47 13 38 3l2 15-12-5 8 14M53 13 64 3l-2 15 13-5-9 14" fill="#287c38" stroke="#1b632f" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M48 20c-4-9 3-14 8-15 0 8 3 12 0 17" fill="#77aa37" stroke="#266a30" stroke-width="2"/>
+        <path d="M43 18C23 15 8 32 10 54c2 22 17 38 39 38s39-18 40-40c1-21-12-34-30-34-6 0-10 3-16 0Z" fill="url(#pome-red)" stroke="#a90c2b" stroke-width="2.5"/>
+        <path d="M26 39c7-13 18-17 29-15-10 4-17 12-21 25-3 10-1 22 5 31-15-7-21-23-13-41Z" fill="#ffb16b" opacity=".55"/>
+        <path d="M27 67c9 12 25 17 39 9-9 13-27 13-39-9Z" fill="#8f0825" opacity=".65"/>
+        <g fill="#ffcf66">
+          <ellipse cx="35" cy="48" rx="3" ry="5"/><ellipse cx="49" cy="42" rx="3" ry="5"/>
+          <ellipse cx="63" cy="50" rx="3" ry="5"/><ellipse cx="42" cy="63" rx="3" ry="5"/>
+          <ellipse cx="57" cy="67" rx="3" ry="5"/>
+        </g>
+      </symbol>
+      <symbol id="watermelon" viewBox="0 0 100 70">
+        <path d="M5 10c17 42 73 66 90 8C66 31 34 29 5 10Z" fill="#e51d39" stroke="#26753c" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M11 13c20 27 53 37 78 7" fill="none" stroke="#fff1d7" stroke-width="5"/>
+        <path d="M17 16c20 18 44 24 65 6" fill="none" stroke="#ffb2a1" stroke-width="3"/>
+        <g fill="#4d1720">
+          <ellipse cx="36" cy="31" rx="2.2" ry="4" transform="rotate(-28 36 31)"/>
+          <ellipse cx="52" cy="36" rx="2.2" ry="4" transform="rotate(-10 52 36)"/>
+          <ellipse cx="67" cy="30" rx="2.2" ry="4" transform="rotate(22 67 30)"/>
+        </g>
+      </symbol>
+      <symbol id="store" viewBox="0 0 64 64">
+        <path d="M9 26h46v31H9z" fill="#ffce72" stroke="#b65a24" stroke-width="2.5"/>
+        <path d="M6 25 13 9h38l7 16Z" fill="#ed3730" stroke="#a92326" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M17 10v15m10-15v15m10-15v15m10-15v15" stroke="#fff2d6" stroke-width="7"/>
+        <path d="M18 37h13v20H18z" fill="#fff5df" stroke="#b65a24" stroke-width="2"/>
+        <path d="M39 37h10v9H39z" fill="#fff5df" stroke="#b65a24" stroke-width="2"/>
+        <path d="M29 26v-5m0-7h6v7" stroke="#a92326" stroke-width="2.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="cart" viewBox="0 0 64 64">
+        <path d="M7 12h7l6 31h30l8-23H18" fill="#f3a322" stroke="#9e4b22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 25h31M25 34h25" stroke="#ffe59e" stroke-width="3"/>
+        <circle cx="25" cy="51" r="5" fill="#a94a24"/><circle cx="47" cy="51" r="5" fill="#a94a24"/>
+        <path d="m22 13 7-7 8 7 8-7 8 8" fill="#f5a51b" stroke="#b9531e" stroke-width="2"/>
+        <path d="M31 13v9m9-9v9" stroke="#fff0b5" stroke-width="2"/>
+      </symbol>
+      <symbol id="google-search" viewBox="0 0 64 64">
+        <circle cx="28" cy="27" r="19" fill="#fff" stroke="#d9d4cd" stroke-width="3"/>
+        <path d="M44 42 59 57" stroke="#8e5125" stroke-width="8" stroke-linecap="round"/>
+        <path d="M19 18c6-6 16-6 22 0" fill="none" stroke="#e34437" stroke-width="5" stroke-linecap="round"/>
+        <path d="M15 22c-2 7 0 13 5 17" fill="none" stroke="#e8b42d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M20 40c7 5 17 4 22-3" fill="none" stroke="#35a45a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M39 25h7" stroke="#3986cf" stroke-width="5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="calendar-melon" viewBox="0 0 64 64">
+        <rect x="7" y="12" width="50" height="44" rx="6" fill="#fff0e2" stroke="#d95a35" stroke-width="3"/>
+        <path d="M7 23h50" stroke="#d95a35" stroke-width="5"/>
+        <path d="M19 7v12m26-12v12" stroke="#9d2630" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="40" cy="40" r="11" fill="#e31a3b"/>
+        <path d="M30 40c3 8 16 13 21 0" fill="none" stroke="#288248" stroke-width="4" stroke-linecap="round"/>
+        <path d="m39 36 1 4m5-4-1 4" stroke="#40202b" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="infinity-calendar" viewBox="0 0 64 64">
+        <rect x="8" y="13" width="48" height="43" rx="8" fill="#fff4e7" stroke="#e34a2c" stroke-width="3"/>
+        <path d="M8 24h48M20 8v12m24-12v12" stroke="#da3d2c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M18 40c4-8 12-8 17 0 5 8 13 8 17 0-4-8-12-8-17 0-5 8-13 8-17 0Z" fill="none" stroke="#f04c30" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="target" viewBox="0 0 64 64">
+        <circle cx="29" cy="31" r="23" fill="#fff4e6" stroke="#ed4b31" stroke-width="3"/>
+        <circle cx="29" cy="31" r="15" fill="none" stroke="#f04d36" stroke-width="4"/>
+        <circle cx="29" cy="31" r="7" fill="#f8a12c" stroke="#da3b2d" stroke-width="3"/>
+        <path d="m35 25 20-18m-8 1 8-1-1 8" fill="none" stroke="#af2631" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m48 41 10 12-9 2-3-7Z" fill="#d94a2c"/>
+      </symbol>
+      <symbol id="crown" viewBox="0 0 64 64">
+        <path d="m8 19 13 11 11-19 11 19 13-11-6 30H14Z" fill="#ffc545" stroke="#bb6a19" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 49h36v7H14z" fill="#ec9a24" stroke="#bb6a19" stroke-width="2"/>
+        <circle cx="8" cy="18" r="5" fill="#ffdf72" stroke="#bb6a19" stroke-width="2"/>
+        <circle cx="32" cy="10" r="5" fill="#ffdf72" stroke="#bb6a19" stroke-width="2"/>
+        <circle cx="56" cy="18" r="5" fill="#ffdf72" stroke="#bb6a19" stroke-width="2"/>
+        <path d="m19 34 2 9m11-17v17m11-17-2 17" stroke="#fff2b0" stroke-width="2"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="brand-bar">
+    <div class="brand" aria-label="نیازروز">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <path d="M5 25C12 7 29 4 40 14c-4 17-22 26-35 11Z" fill="#ef1839"/>
+        <path d="M8 26C18 13 29 10 38 15" fill="none" stroke="#fff1db" stroke-width="3"/>
+        <path d="M11 28c10 2 18-2 24-9" fill="none" stroke="#338447" stroke-width="2"/>
+        <path d="M23 7c-5-5-7-5-11-4 4 4 5 6 6 10m8-6c2-5 4-6 8-6-2 4-3 7-3 10" fill="#358348"/>
+        <path d="M13 31c8 2 16-1 22-7" fill="none" stroke="#f8c657" stroke-width="1.5"/>
+      </svg>
+      <span class="brand-name">نیازروز<small>NIAZROOZ</small></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="hero-lines start" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="hero-lines end" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="date-pill">۲۱ تا ۳۰ آذر ۱۴۰۵</div>
+          <p class="eyebrow">این یلدا،</p>
+          <h1 id="hero-title">هیچ پروموشنی <span>تنها نمی‌مونه!</span></h1>
+          <p class="hero-description">
+            هر پرومو که بخری، یک مدل خودش هم هدیه می‌گیری.
+            <small class="hero-note">پرومو هدیه هم برای همان آگهی فعال می‌شود.</small>
+          </p>
+        </div>
+
+        <div class="gift-scene" aria-label="خرید پرومو همراه با پرومو هدیه">
+          <div class="gift-sun" aria-hidden="true"></div>
+          <div class="festival-ribbon">جشنواره یلدایی</div>
+          <div class="gift-row">
+            <div class="gift-card">
+              <strong>هدیه</strong>
+              <em>یلدایی</em>
+              <b>Pro</b>
+            </div>
+            <div class="gift-card">
+              <strong>خرید</strong>
+              <em>&nbsp;</em>
+              <b>Pro</b>
+            </div>
+            <span class="plus-bubble" aria-hidden="true">+</span>
+            <svg class="gift-fruit" viewBox="0 0 100 100" aria-hidden="true"><use href="#pomegranate"/></svg>
+          </div>
+          <div class="gift-caption">هر دو روی یک آگهی فعال می‌شوند.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" aria-labelledby="calculation-title">
+      <h2 class="section-title" id="calculation-title">هدیه یلدا چطور محاسبه میشه؟</h2>
+      <p class="intro-lead">مثلاً با خرید پرومو ۳۰۰ بازدیدی، پرومو ۶۰۰ بازدیدی دریافت می‌کنی</p>
+      <p class="intro-detail">۳۰۰ بازدید خریداری‌شده + ۳۰۰ بازدید هدیه روی همان آگهی</p>
+      <div class="pomegranate-divider" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 100 100"><use href="#pomegranate"/></svg>
+        <span></span>
+      </div>
+    </section>
+
+    <section class="audience-section" aria-labelledby="audience-title">
+      <div class="audience-panel">
+        <span class="panel-ribbon" aria-hidden="true"></span>
+        <h2 class="audience-title" id="audience-title">این <em>جشنواره</em> مناسب چه کسانیه؟</h2>
+        <div class="audience-grid">
+          <article class="audience-card">
+            <p>کسب‌وکارهایی که <mark>یک یا چند آگهی</mark> فعال دارند</p>
+            <svg class="audience-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#store"/></svg>
+          </article>
+          <article class="audience-card">
+            <p>فروشندگانی که می‌خواهند <mark>چند محصول را</mark> همزمان معرفی کنند</p>
+            <svg class="audience-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#cart"/></svg>
+          </article>
+          <article class="audience-card">
+            <p>کسب‌وکارهایی که <mark>فروش شب یلدا</mark> مناسبی دارند</p>
+            <svg class="audience-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#calendar-melon"/></svg>
+          </article>
+          <article class="audience-card">
+            <p>کسانی که می‌خواهند <mark>بازدید بیشتری</mark> از گوگل و داخل نیازروز بگیرند</p>
+            <svg class="audience-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#google-search"/></svg>
+          </article>
+        </div>
+        <svg class="panel-fruit" viewBox="0 0 150 100" aria-hidden="true">
+          <use href="#pomegranate" x="0" y="4" width="72" height="78"/>
+          <use href="#watermelon" x="57" y="34" width="86" height="60"/>
+          <circle cx="129" cy="78" r="3" fill="#e31c3c"/>
+          <circle cx="119" cy="91" r="2" fill="#e31c3c"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="stats" aria-labelledby="stats-title">
+      <h2 class="stats-title" id="stats-title">بیش از <strong>۱۵ هزار آگهی</strong> فعال پرومو!</h2>
+      <div class="stats-pill">انتخاب صدها کسب‌وکار برای دیده‌شدن بیشتر</div>
+    </section>
+
+    <section class="benefits" aria-labelledby="benefits-title">
+      <h2 class="benefits-title" id="benefits-title">چرا سرویس پرومو ارزش خرید داره؟</h2>
+      <div class="benefit-grid">
+        <article class="benefit-card">
+          <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#crown"/></svg>
+          <h3>بالاترین<br>اولویت نمایش</h3>
+          <p>آگهی شما با اولویت بالاتری در نیازروز نمایش داده می‌شود.</p>
+        </article>
+        <article class="benefit-card">
+          <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#target"/></svg>
+          <h3>پرداخت به‌ازای<br>بازدید واقعی</h3>
+          <p>اعتبار شما فقط با دریافت بازدید مصرف می‌شود.</p>
+        </article>
+        <article class="benefit-card">
+          <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#infinity-calendar"/></svg>
+          <h3>بدون تاریخ انقضا</h3>
+          <p>اعتبار سرویس پرومو محدودیت زمانی ندارد.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing" aria-label="پایان جشنواره یلدایی">
+    <svg class="closing-fruit" viewBox="0 0 100 100" aria-hidden="true"><use href="#pomegranate"/></svg>
+    <div class="closing-greeting">یلدا مبارک</div>
+    <div class="cta-visual" aria-label="پرومو رو با هدیه بگیر">
+      پرومو رو با هدیه بگیر
+      <span class="cta-arrow" aria-hidden="true">›</span>
+    </div>
+  </footer>
+</body>
+</html>
