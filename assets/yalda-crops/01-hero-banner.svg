@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1440" height="690" viewBox="0 39 1440 690" role="img" aria-labelledby="title desc">
+  <title id="title">بنر جشنواره یلدایی</title>
+  <desc id="desc">برش بنر قرمز بالای تصویر شامل پیام جشنواره، تاریخ و پیشنهاد پرومو</desc>
+  <defs>
+    <mask id="cutout" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1440" height="2912" fill="#000"/>
+      <rect x="0" y="39" width="1440" height="690" fill="#fff"/>
+    </mask>
+  </defs>
+  <image x="0" y="0" width="1440" height="2912"
+         xlink:href="../../Gemini_Generated_Image_lrn5yplrn5yplrn5.jpg" href="../../Gemini_Generated_Image_lrn5yplrn5yplrn5.jpg" preserveAspectRatio="none"
+         mask="url(#cutout)"/>
+</svg>

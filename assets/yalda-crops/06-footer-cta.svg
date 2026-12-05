@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1320" height="242" viewBox="60 2670 1320 242" role="img" aria-labelledby="title desc">
+  <title id="title">بنر پایانی یلدا مبارک</title>
+  <desc id="desc">بنر سبز پایانی با پیام یلدا مبارک و فراخوان پرومو را با هدیه بگیر</desc>
+  <defs>
+    <mask id="cutout" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1440" height="2912" fill="#000"/>
+      <rect x="64" y="2675" width="1311" height="226" rx="31" ry="31" fill="#fff"/>
+    </mask>
+  </defs>
+  <image x="0" y="0" width="1440" height="2912"
+         xlink:href="../../Gemini_Generated_Image_lrn5yplrn5yplrn5.jpg" href="../../Gemini_Generated_Image_lrn5yplrn5yplrn5.jpg" preserveAspectRatio="none"
+         mask="url(#cutout)"/>
+</svg>

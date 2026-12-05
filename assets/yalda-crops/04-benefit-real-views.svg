@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="330" height="340" viewBox="548 2318 330 340" role="img" aria-labelledby="title desc">
+  <title id="title">کارت مزیت پرداخت به ازای بازدید واقعی</title>
+  <desc id="desc">کارت مزیت سرویس پرومو درباره پرداخت به ازای بازدید واقعی</desc>
+  <defs>
+    <mask id="cutout" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1440" height="2912" fill="#000"/>
+      <rect x="559" y="2329" width="313" height="320" rx="45" ry="45" fill="#fff"/>
+    </mask>
+  </defs>
+  <image x="0" y="0" width="1440" height="2912"
+         xlink:href="../../Gemini_Generated_Image_lrn5yplrn5yplrn5.jpg" href="../../Gemini_Generated_Image_lrn5yplrn5yplrn5.jpg" preserveAspectRatio="none"
+         mask="url(#cutout)"/>
+</svg>

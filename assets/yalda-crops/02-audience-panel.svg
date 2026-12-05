@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1220" height="700" viewBox="90 1360 1220 700" role="img" aria-labelledby="title desc">
+  <title id="title">پنل گروه‌های مناسب جشنواره</title>
+  <desc id="desc">پنل کارت‌های مخاطبان جشنواره با روبان قرمز و تزئین انار و هندوانه</desc>
+  <defs>
+    <mask id="cutout" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1440" height="2912" fill="#000"/>
+      <rect x="115" y="1376" width="1148" height="596" rx="46" ry="46" fill="#fff"/>
+       <path d="M1142 1417 C1145 1387 1175 1367 1202 1370 C1234 1390 1260 1425 1270 1474 L1277 1525 L1240 1501 C1222 1460 1187 1435 1142 1417Z" fill="#fff"/>
+       <path d="M112 1643 C92 1675 95 1713 111 1754 C124 1788 146 1812 176 1828 L178 1794 C150 1760 139 1720 145 1681Z" fill="#fff"/>
+       <path d="M117 1787 C151 1755 195 1757 236 1780 C285 1807 348 1851 452 1945 C405 2015 320 2040 233 2005 C160 1974 111 1917 117 1787Z" fill="#fff"/>
+    </mask>
+  </defs>
+  <image x="0" y="0" width="1440" height="2912"
+         xlink:href="../../Gemini_Generated_Image_lrn5yplrn5yplrn5.jpg" href="../../Gemini_Generated_Image_lrn5yplrn5yplrn5.jpg" preserveAspectRatio="none"
+         mask="url(#cutout)"/>
+</svg>
